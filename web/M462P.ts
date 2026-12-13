@@ -16,7 +16,7 @@
 
 import type { InsertFace, Panel, Setting } from '../../src/modules/insert-rack';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
-import { curveSvg, type CurveBand } from './curve';
+import { curveSvg, type CurveBand } from '../../src/modules/eq-curve';
 
 /** Two module widths, and the centre line, mm. Why: 32 bands and their curve need room (issue #125: "a 2-wide face"). */
 const W = 2 * 55.49, C = W / 2;
