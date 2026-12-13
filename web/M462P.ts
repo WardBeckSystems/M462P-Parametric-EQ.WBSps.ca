@@ -1,0 +1,75 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/**
+ * The face of the M462P Parametric Equalizer (DSP audit 2026-12-13, issue #125; was PEQ-32), two modules wide: the
+ * M462B's sections made 32. The DSP is this repo's rust/ (wbs-parametric-eq), wrapped as the insert "M462P" in
+ * Ward-Beck-Plugin-Core/inserts and run by the Audio Tap (/api/racks).
+ *
+ *   curve        the 32 bands summed (±18 dB, 20 Hz … 20 kHz), a dot on the band in hand
+ *   ◄ 07 BELL ►  the red screen: the band the knobs work on and its shape; ◄ ► step through the 32
+ *   SHAPE        BELL · LS · HS · NOTCH · FLAT (a flat-top: a plateau between two edges)
+ *   FREQ         10 Hz … 22 kHz         GAIN   ±18 dB         Q   0.1 … 30
+ *   BAND         the white key: this band on / off (its lamp lit while it is on)
+ *   IN           the red key: in / out (out: straight through)
+ *
+ * Why a separate file: each module face has its own file. Used by: index.ts, and Filters.WBSps.ca (FILTERS rack 4).
+ */
+
+import type { InsertFace, Panel, Setting } from '../../src/modules/insert-rack';
+import { dotName } from '../../src/views/xtm/lib/dot-name';
+import { curveSvg, type CurveBand } from './curve';
+
+/** Two module widths, and the centre line, mm. Why: 32 bands and their curve need room (issue #125: "a 2-wide face"). */
+const W = 2 * 55.49, C = W / 2;
+/** The columns of the knob row. */
+const X = [15, 42, 71, 97];
+
+/** The M462P panel. Why: the faces are data (src/modules/insert-face.ts). */
+const PANEL: Panel = {
+  w: W, top: 196, bottom: 20,
+  items: [
+    { kind: 'html', key: 'curve', at: [C, 168], w: 104 },
+    { kind: 'html', key: 'sel', at: [C, 136], w: 104 },
+    { kind: 'knob', key: 'shape', label: 'SHAPE', values: ['bell', 'ls', 'hs', 'notch', 'flat'], at: [X[0], 108], d: 11, min: 0, max: 4, step: 1, ticks: 5,
+      fmt: (v) => ['BELL', 'LOW SHELF', 'HIGH SHELF', 'NOTCH', 'FLAT-TOP'][Math.round(v)] ?? '', scale: [[0, 'BELL'], [1, 'LS'], [2, 'HS'], [3, 'N'], [4, 'FLAT']], small: true },
+    { kind: 'text', at: [X[0], 95], s: 'SHAPE' },
+    { kind: 'knob', key: 'hz', label: 'FREQ', at: [X[1], 108], d: 18, barrel: true, min: 10, max: 22000, log: true, unit: 'Hz', ticks: 8,
+      scale: [[10, '10'], [100, '100'], [1000, '1k'], [10000, '10k'], [22000, '22k']] },
+    { kind: 'text', at: [X[1], 88], s: 'FREQ Hz' },
+    { kind: 'knob', key: 'gain_db', label: 'GAIN', at: [X[2], 108], d: 14, cap: 'red', min: -18, max: 18, step: 0.5, unit: 'dB', ticks: 7,
+      scale: [[-18, '-18'], [0, '0'], [18, '+18']] },
+    { kind: 'text', at: [X[2], 92], s: 'GAIN dB' },
+    { kind: 'knob', key: 'q', label: 'Q', at: [X[3], 108], d: 11, flute: true, min: 0.1, max: 30, log: true, step: 0.01, ticks: 5,
+      scale: [[0.1, '.1'], [1, '1'], [30, '30']] },
+    { kind: 'text', at: [X[3], 95], s: 'Q' },
+    { kind: 'led', label: 'BAND on', at: [X[0], 70], colour: 'green', when: ['on'] },
+    { kind: 'wire', from: [X[0], 70], to: [X[0], 60] },
+    { kind: 'push', key: 'on', label: 'BAND (this band on / off)', at: [X[0], 60], d: 9, colour: 'white' },
+    { kind: 'text', at: [X[0], 52.5], s: 'BAND', size: 2.2 },
+    { kind: 'led', label: 'IN', at: [C, 46], colour: 'red', meter: 'lamp' },
+    { kind: 'wire', from: [C, 46], to: [C, 34] },
+    { kind: 'push', key: 'insert', label: 'IN (lit: equalising)', at: [C, 34], d: 9, colour: 'red' },
+    { kind: 'text', at: [C + 9, 30], s: 'IN', size: 2.4 },
+  ],
+};
+
+/** The shape names on the screen. Why: the screen spells what the SHAPE knob's ring abbreviates. */
+const SHAPES: Record<string, string> = { bell: 'BELL', ls: 'LO SHELF', hs: 'HI SHELF', notch: 'NOTCH', flat: 'FLAT-TOP' };
+/** Draws one ◄ or ► key that moves the band in hand by `by`. Why: 32 bands are too many for a knob; the keys step. */
+const step = (id: string, by: number) =>
+  `<button type="button" class="peq-step" data-ir-mod="${id}" data-ir-key="sel" data-ir-kind="step" data-ir-step="${by}" data-ir-min="1" data-ir-max="32" title="${by > 0 ? 'next band' : 'previous band'}" aria-label="${by > 0 ? 'next band' : 'previous band'}">${by > 0 ? '►' : '◄'}</button>`;
+
+/** Makes an M462P face with id `id`. Why: the FILTERS rack puts three in rack 4. */
+export function m462p(id: string): InsertFace {
+  return {
+    id, label: 'PARAMETRIC EQUALIZER', groups: [], panel: PANEL, units: 2,
+    html: (s: Record<string, Setting>) => {
+      const sel = Math.round(+(s.sel ?? 1));
+      const bands = (s as unknown as { bands?: CurveBand[] }).bands ?? [];
+      const name = `${String(sel).padStart(2, '0')} ${SHAPES[String(s.shape ?? 'bell')] ?? ''}${s.on === false ? ' OFF' : ''}`;
+      return {
+        curve: `<div class="peq-curve">${curveSvg(bands, 18, sel)}</div>`,
+        sel: `<div class="peq-sel">${step(id, -1)}${dotName(name, 14, 'peq-dm')}${step(id, 1)}</div>`,
+      };
+    },
+  };
+}
