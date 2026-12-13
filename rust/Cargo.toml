@@ -1,6 +1,6 @@
 # Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
 # The M462P Parametric Equalizer's DSP: 1 … 32 bands, each bell, low / high shelf, notch or flat-top, the M462 family's
-# sections (Variable-Filter.WBSps.ca rbj.rs) magnitude-matched up to Nyquist; the insert's JSON settings. Its own
+# sections (Ward-Beck-Plugin-Core filter-design rbj.rs) magnitude-matched up to Nyquist; the insert's JSON settings. Its own
 # workspace: Ward-Beck-Plugin-Core inserts take it by git URL (WBSps.ca/.cargo/config.toml points it, and the variable
 # filter under it, at the Tap's clones).
 #   cargo test     (in this folder)
@@ -16,4 +16,4 @@ publish = false
 
 [dependencies]
 serde_json = "1"
-wbs-variable-filter = { git = "https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca" }
+wbs-filter-design = { git = "https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core" }

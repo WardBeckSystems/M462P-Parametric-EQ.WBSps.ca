@@ -7,15 +7,15 @@
 //!   FLAT       a flat-top: a plateau of the gain between two edges, made of a pair of high shelves (up at the
 //!              lower edge, down at the upper); the edges are where a bell of that Q would be at half its gain
 //!
-//! All sections are the M462 family's (Variable-Filter.WBSps.ca `rbj.rs`), magnitude-matched to their analogue
+//! All sections are the M462 family's (Ward-Beck-Plugin-Core `filter-design` `rbj.rs`), magnitude-matched to their analogue
 //! prototypes up to Nyquist, so that a band at 12 kHz keeps its width at 48 kHz and 32 bands sum to the analytic
 //! response (DSP audit 2026-12-13, issue #125).
 //!
 //! Why: tuning a PA zone or a room, corrective EQ on a feed: the M462B has four sections.
 
 use serde_json::{json, Map, Value};
-use wbs_variable_filter::biquad::{Cascade, Coef};
-use wbs_variable_filter::rbj::{self, Shape as Rbj};
+use wbs_filter_design::biquad::{Cascade, Coef};
+use wbs_filter_design::rbj::{self, Shape as Rbj};
 
 /// The bands of one module.
 pub const BANDS: usize = 32;
@@ -218,7 +218,7 @@ impl M462P {
         if self.rate == 0 {
             return 0.0;
         }
-        wbs_variable_filter::biquad::db(self.cascade.coefs(), hz, self.rate as f64)
+        wbs_filter_design::biquad::db(self.cascade.coefs(), hz, self.rate as f64)
     }
 
     /// Gives the summed analogue prototypes at `hz`, dB. Why: the analytic response.
@@ -281,7 +281,7 @@ impl M462P {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use wbs_variable_filter::THIRD_OCTAVES;
+    use wbs_filter_design::THIRD_OCTAVES;
 
     /// A 32-band tuning: shelves at both ends, bells Q 0.5 … 8, four notches, four flat-tops, gains −5 … +4.
     fn tuning() -> M462P {

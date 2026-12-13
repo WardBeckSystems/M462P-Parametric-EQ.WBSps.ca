@@ -19,14 +19,14 @@ sections made 32. An insert on any flow (1 … 64 channels) run by the
 Out flow `<source>.Equalized`. The 32 bands start as flat bells a third of an octave apart (20 Hz … 20 kHz).
 
 **DSP** ([`rust/`](rust), crate `wbs-parametric-eq`): each band is the M462 family's section from
-[Variable-Filter.WBSps.ca](https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca) `rbj.rs`, **magnitude-matched** to
+[Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `filter-design` `rbj.rs`, **magnitude-matched** to
 its analogue prototype up to Nyquist (a bell at 12 kHz keeps its width at 48 kHz). A flat band costs nothing (no section).
 The design runs into a fixed cascade (no allocation on the audio thread). Settings: `insert`, `sel` (1 … 32), the
 selected band's `on` `shape` `hz` `q` `gain_db`, and `bands` (all 32, as saved). Ward-Beck-Plugin-Core `inserts`
 (`repo_modules.rs`) lists it as the insert `M462P`.
 
-**Face** ([`web/M462P.ts`](web/M462P.ts), the curve [`web/curve.ts`](web/curve.ts), [`web/peq.css`](web/peq.css)): drawn and
-driven by the XTM's `src/modules/insert-rack.ts` (`units: 2`); the FILTERS rack (Filters.WBSps.ca) pairs three with
+**Face** ([`web/M462P.ts`](web/M462P.ts), the curve is the XTM shell's `src/modules/eq-curve.ts`, [`web/peq.css`](web/peq.css)): drawn and
+driven by the XTM's `src/modules/insert-rack.ts` (`units: 2`); the FILTERS rack (the XTM's `src/views/filters-view.ts`) pairs three with
 M464V Variable Filters in rack 4. The curve is shared with the M402G Graphic Equalizer.
 
 Test procedure and link check: [TEST.md](TEST.md).
