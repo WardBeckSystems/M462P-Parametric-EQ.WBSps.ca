@@ -1,6 +1,6 @@
 # Parametric-EQ.WBSps.ca
 
-The **M462P Parametric Equalizer** of the Ward-Beck XTM (PROCESSING → FILTERS, rack 4, two modules wide): the M462B's
+The **M462P Parametric Equalizer** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4, two modules wide): the M462B's
 sections made 32. An insert on any flow (1 … 64 channels) run by the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
 (2026\|59), issue [XTM.WBSps.ca#125](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/125) (was PEQ-32).
@@ -26,8 +26,8 @@ selected band's `on` `shape` `hz` `q` `gain_db`, and `bands` (all 32, as saved).
 (`repo_modules.rs`) lists it as the insert `M462P`.
 
 **Face** ([`web/M462P.ts`](web/M462P.ts), the curve is the XTM shell's `src/modules/eq-curve.ts`, [`web/peq.css`](web/peq.css)): drawn and
-driven by the XTM's `src/modules/insert-rack.ts` (`units: 2`); the FILTERS rack (the XTM's `src/views/filters-view.ts`) pairs three with
-M464V Variable Filters in rack 4. The curve is shared with the M402G Graphic Equalizer.
+driven by the XTM's `src/modules/insert-rack.ts` (`units: 2`); the FILTERS bucket (the XTM's `src/views/filters-view.ts`) pairs three with
+M464V Variable Filters in bucket 4. The curve is shared with the M402G Graphic Equalizer.
 
 Test procedure and link check: [TEST.md](TEST.md).
 
