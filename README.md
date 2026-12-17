@@ -1,5 +1,11 @@
 # Parametric-EQ.WBSps.ca
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M462P Parametric Equalizer** | 32 BANDS AND THEIR CURVE | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M462](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module) | [wbs-parametric-eq](https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 The **M462P Parametric Equalizer** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4, two modules wide): the M462B's
 sections made 32. An insert on any flow (1 … 64 channels) run by the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
@@ -7,7 +13,39 @@ sections made 32. An insert on any flow (1 … 64 channels) run by the
 
 It tunes a PA zone or a room, or corrects a feed, where the four bands of the M462B are not enough.
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M462P Parametric Equalizer" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: FILTERS in the XTM" width="100%">
+<!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number M462P for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#filters-4](https://xtm.wbsps.ca/#filters-4). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH PEQ until its lamp lights.
+4. PUSH ◄ or ► to pick a band.
+5. TURN FREQ to the frequency.
+6. TURN GAIN up or down.
+7. WATCH the curve move as the tone changes.
+<!-- /made:use -->
 
 The knobs work on one band at a time: the band on the red screen. Start with a low shelf on band 1 and a high shelf on
 band 32. Use a notch on a ring. Push BAND to hear the sound without that band.
@@ -27,15 +65,200 @@ band 32. Use a notch on a ring. Push BAND to hear the sound without that band.
 
 Out flow `<source>.Equalized`. The 32 bands start as flat bells a third of an octave apart (20 Hz … 20 kHz).
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M462P | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M462P | out | `wbs-rack-m462p`, named `<source>.Equalized` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m462p/hz` is `GetRacksM462pHz` and `SetRacksM462pHz`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `M462P.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M462P",
+  "module": "M462P",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "sel": 1,
+    "on": true,
+    "shape": "bell",
+    "hz": 20,
+    "q": 1.41421,
+    "gain_db": 0,
+    "bands": [{ "…": "5 keys" }, "… 31 more"],
+    "…": "4 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M462P","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M462P","settings":{"hz":20}}'
+curl -s localhost:8467/api/racks -d '{"id":"M462P","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m462p/on` | M462P · IN | bool | true, false | – | – | get, set |
+| `racks/m462p/insert` | M462P · INSERT | bool | true, false | – | – | get, set |
+| `racks/m462p/sel` | M462P · SEL | number | 1 … 32 | – | 1 | get, set |
+| `racks/m462p/hz` | M462P · HZ | number | 10 … 22000 | – | – | get, set |
+| `racks/m462p/q` | M462P · Q | number | 0.1 … 30 | – | – | get, set |
+| `racks/m462p/gain_db` | M462P · GAIN DB | number | −18 … 18 | – | – | get, set |
+| `racks/m462p/pre_gain_db` | M462P · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m462p/pre_drive` | M462P · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462p/out_drive` | M462P · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462p/out_db` | M462P · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-parametric-eq`](https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca/tree/main/rust/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const BANDS: usize = 32` | The bands of one module. |
+| `enum Shape` | The shape of a band. |
+| `fn word(self) -> &'static str` (`Shape`) | The short name the API and the face use. |
+| `fn from_word(w: &str) -> Option<Shape>` (`Shape`) | Reads a short name. |
+| `struct Band` | One band. |
+| `fn flat_edges(hz: f64, q: f64) -> (f64, f64)` | Gives the two edges of a flat-top at `hz` with `q`: hz · 2^(∓N/2), N = 2·asinh(1/(2q)) / ln 2 octaves (a bell's width at that Q). |
+| `fn at(hz: f64) -> Band` (`Band`) | Gives the band at its default: on, a flat bell (0 dB) at `hz`, Q 1.41 (one octave). |
+| `fn sections(&self, rate: f64, out: &mut [Coef]) -> usize` (`Band`) | Writes the band's sections at `rate` into `out`, giving how many (0 … 2). |
+| `fn analogue_db(&self, hz: f64) -> f64` (`Band`) | Gives the band's analogue prototype at `hz`, dB. |
+| `struct M462P` | The M462P insert. |
+| `fn new() -> M462P` (`M462P`) | Makes the insert IN, its 32 bands flat bells spread 20 Hz … 20 kHz (a third of an octave apart). |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M462P`) | Runs planar audio in place (nothing while out). |
+| `fn response_db(&self, hz: f64) -> f64` (`M462P`) | Gives the magnitude of the running design at `hz`, dB. |
+| `fn analogue_db(&self, hz: f64) -> f64` (`M462P`) | Gives the summed analogue prototypes at `hz`, dB. |
+| `fn settings(&self) -> Value` (`M462P`) | Gives the settings: IN, the selected band and its controls (what the knobs show), and every band. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M462P`) | Changes controls; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`M462P`) | Gives the meters: `lamp` (IN), `bands_on` (bands that change the sound). |
+
+Insert id: `M462P`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `bands_on`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `m462p(id)` | [web/M462P.ts](web/M462P.ts) | Makes an M462P face with id `id`. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `sel`, `shape`, `hz`, `gain_db`, `q`, `on`, `insert`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-ir-key`, `data-ir-kind`, `data-ir-max`, `data-ir-min`, `data-ir-mod`, `data-ir-step`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-parametric-eq = { git = "https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+//! Lifts 1 kHz by 6 dB with one band of the M462P Parametric Equalizer.
+
+use serde_json::json;
+use wbs_parametric_eq::M462P;
+
+fn main() {
+    let mut eq = M462P::new();
+    // sel: the band to change, 1 … 32; shape: "bell", "ls", "hs", "notch" or "flat"
+    eq.set(json!({"sel": 1, "shape": "bell", "hz": 1000.0, "q": 1.4, "gain_db": 6.0}).as_object().unwrap()).unwrap();
+    let mut mono: Vec<f32> = (0..48_000).map(|n| 0.1 * (std::f32::consts::TAU * n as f32 / 48.0).sin()).collect();
+    eq.process(48_000, &mut [&mut mono]);
+    let peak = mono[24_000..].iter().fold(0.0_f32, |p, x| p.max(x.abs()));
+    println!("peak in 0.100, out {peak:.3}; the design says {:.2} dB at 1 kHz", eq.response_db(1000.0));
+    assert!((20.0 * (peak / 0.1).log10() - 6.0).abs() < 0.1);
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
 ## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: `wbs-parametric-eq` depends on no host. Add the Cargo line above to any Rust program.
+- **As an insert**: `M462P` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a plugin**: `M462P` is in the bundle `wbs-modules` (VST3, CLAP): `cargo xtask bundle wbs-modules --release` in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core).
+- **As a face**: the XTM mounts this repo as `Parametric-EQ.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/filters-view.ts`):
+
+  ```ts
+  import { m462p } from '../../Parametric-EQ.WBSps.ca/web';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
 
 - The crate adds no latency. A flat band costs nothing.
 - Change the bands through `set`. `settings` gives all 32 bands, and `set` takes them back as `bands`.
 - `response_db` gives the curve of the running design; `Band::analogue_db` gives the curve of one band without audio.
 
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs Parametric-EQ.WBSps.ca
+```
+<!-- /made:test -->
+
+[TEST.md](TEST.md) holds the test procedure and the link check.
+
 ## DSP
 
-[`rust/`](rust), crate `wbs-parametric-eq`: each band is the M462 family's section from
+[`rust/`](rust/Cargo.toml), crate `wbs-parametric-eq`: each band is the M462 family's section from
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `filter-design` `rbj.rs`, **magnitude-matched** to
 its analogue prototype up to Nyquist (a bell at 12 kHz keeps its width at 48 kHz). A flat band costs nothing (no section).
 The design runs into a fixed cascade (no allocation on the audio thread). Settings: `insert`, `sel` (1 … 32), the
@@ -47,10 +270,6 @@ selected band's `on` `shape` `hz` `q` `gain_db`, and `bands` (all 32, as saved).
 [`web/M462P.ts`](web/M462P.ts) and [`web/peq.css`](web/peq.css); the curve is the XTM shell's `src/modules/eq-curve.ts`: drawn and
 driven by the XTM's `src/modules/insert-rack.ts` (`units: 2`); the FILTERS bucket (the XTM's `src/views/filters-view.ts`) pairs three with
 M464V Variable Filters in bucket 4. The curve is shared with the M402G Graphic Equalizer.
-
-## Test
-
-[TEST.md](TEST.md) holds the test procedure and the link check.
 
 ## Licence
 
