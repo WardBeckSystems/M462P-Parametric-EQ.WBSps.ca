@@ -1,9 +1,9 @@
-# Parametric-EQ.WBSps.ca
+# M462P-Parametric-EQ.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M462P Parametric Equalizer** | 32 BANDS AND THEIR CURVE | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M462](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module) | [wbs-parametric-eq](https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca/tree/main/rust/src) |
+| **M462P Parametric Equalizer** | 32 BANDS AND THEIR CURVE | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M462](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module) | [wbs-parametric-eq](https://github.com/WardBeckSystems/M462P-Parametric-EQ.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 The **M462P Parametric Equalizer** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4, two modules wide): the M462B's
@@ -149,7 +149,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-parametric-eq`](https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-parametric-eq`](https://github.com/WardBeckSystems/M462P-Parametric-EQ.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -191,7 +191,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-parametric-eq = { git = "https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca" }
+wbs-parametric-eq = { git = "https://github.com/WardBeckSystems/M462P-Parametric-EQ.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):

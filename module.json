@@ -7,7 +7,7 @@
       "view": "filters",
       "archive": null,
       "from": "M462",
-      "core": { "repo": "WardBeckSystems/Parametric-EQ.WBSps.ca", "path": "rust/src", "crate": "wbs-parametric-eq" },
+      "core": { "repo": "WardBeckSystems/M462P-Parametric-EQ.WBSps.ca", "path": "rust/src", "crate": "wbs-parametric-eq" },
       "engine": { "plugin": "racks", "device": "M462P.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
