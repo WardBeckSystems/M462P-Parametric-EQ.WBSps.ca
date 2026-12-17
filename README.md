@@ -73,7 +73,7 @@ Out flow `<source>.Equalized`. The 32 bands start as flat bells a third of an oc
 | M462P | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M462P | out | `wbs-rack-m462p`, named `<source>.Equalized` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m462p/hz` is `GetRacksM462pHz` and `SetRacksM462pHz`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m462p/hz` is `GetRacksM462pHz` and `SetRacksM462pHz`; by OSC, the address `/racks/m462p/hz`.
 <!-- /made:io -->
 
 ## API
