@@ -11,10 +11,10 @@
       "engine": { "plugin": "racks", "device": "M462P.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH PEQ until its lamp lights.",
-        "PUSH ◄ or ► to pick a band.",
         "TURN FREQ to the frequency.",
         "TURN GAIN up or down.",
         "WATCH the curve move as the tone changes."
