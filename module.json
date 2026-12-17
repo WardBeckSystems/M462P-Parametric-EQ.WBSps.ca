@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M462P",
+      "name": "Parametric Equalizer",
+      "does": "32 BANDS AND THEIR CURVE",
+      "view": "filters",
+      "archive": null,
+      "from": "M462",
+      "core": { "repo": "WardBeckSystems/Parametric-EQ.WBSps.ca", "path": "rust/src", "crate": "wbs-parametric-eq" },
+      "engine": { "plugin": "racks", "device": "M462P.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH PEQ until its lamp lights.",
+        "PUSH ◄ or ► to pick a band.",
+        "TURN FREQ to the frequency.",
+        "TURN GAIN up or down.",
+        "WATCH the curve move as the tone changes."
+      ]
+    }
+  ]
+}

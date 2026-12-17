@@ -12,7 +12,7 @@ DSP, in [`rust/`](rust): `cargo test --release`.
 | `settings_round_trip_and_are_checked` | saved settings load back the same; out-of-range values change nothing |
 | `out_is_straight_through_and_flat_costs_nothing` | all flat: no section runs |
 
-The sections themselves are held to their prototypes in Variable-Filter.WBSps.ca (`rbj.rs`, `matched.rs`).
+The sections themselves are held to their prototypes in Ward-Beck-Plugin-Core `filter-design` (`rbj.rs`, `matched.rs`).
 
 The insert, in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core): `cargo test -p wbs-inserts`
 (M462P listed, +12 dB at its band) and the golden file `inserts/tests/golden/M462P.json`.
@@ -28,7 +28,7 @@ shown), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap and open the XTM, PROCESSING → FILTERS, rack 4.
+Start the Audio Tap and open the XTM, PROCESSING → FILTERS, bucket 4.
 
 1. On an M462P pick a flow on the RECEIVER (the screw below the module); `<source>.Equalized` appears.
 2. ◄ ► to a band, GAIN up: the curve rises there; the sound follows.

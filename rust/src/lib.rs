@@ -54,7 +54,9 @@ impl Shape {
 /// One band.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Band {
+    /// in the sound or not
     pub on: bool,
+    /// bell, shelf, notch or flat-top
     pub shape: Shape,
     /// 10 Hz … 22 kHz
     pub hz: f64,
@@ -163,7 +165,9 @@ fn set_band(b: &mut Band, c: &Map<String, Value>) -> Result<(), String> {
 
 /// The M462P insert.
 pub struct M462P {
+    /// IN: false is straight through
     pub on: bool,
+    /// the 32 bands; change them through `set`, which designs the sections again
     pub bands: [Band; BANDS],
     /// the band the face's knobs work on, 1 … 32
     pub sel: usize,
