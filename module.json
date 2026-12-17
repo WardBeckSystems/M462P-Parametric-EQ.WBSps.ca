@@ -11,8 +11,8 @@
       "engine": { "plugin": "racks", "device": "M462P.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "PUSH PEQ until its lamp lights.",
         "PUSH ◄ or ► to pick a band.",
         "TURN FREQ to the frequency.",

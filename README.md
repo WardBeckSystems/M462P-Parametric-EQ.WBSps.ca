@@ -38,8 +38,8 @@ Hold the model number M462P for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#filters-4](https://xtm.wbsps.ca/#filters-4). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. PUSH PEQ until its lamp lights.
 4. PUSH ◄ or ► to pick a band.
 5. TURN FREQ to the frequency.
