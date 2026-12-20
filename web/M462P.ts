@@ -1,13 +1,14 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the M462P Parametric Equalizer (DSP audit 2026-12-13, issue #125; was PEQ-32), two modules wide: the
- * M462B's sections made 32. The DSP is this repo's rust/ (wbs-parametric-eq), wrapped as the insert "M462P" in
- * Ward-Beck-Plugin-Core/inserts and run by the Audio Tap (/api/racks).
+ * The face of the M462P Parametric Equalizer (DSP (Digital Signal Processing) audit 2026-12-13, issue #125; was
+ * PEQ-32), two modules wide: the M462B's sections made 32. The DSP is this repository's rust/ (wbs-parametric-eq),
+ * wrapped as the insert "M462P" in Ward-Beck-Plugin-Core/inserts and run by the Audio Tap (/api/racks).
  *
- *   curve        the 32 bands summed (±18 dB, 20 Hz … 20 kHz), a dot on the band in hand
+ *   curve        the 32 bands summed (±18 decibels, 20 hertz … 20 kilohertz), a dot on the band in hand
  *   ◄ 07 BELL ►  the red screen: the band the knobs work on and its shape; ◄ ► step through the 32
- *   SHAPE        BELL · LS · HS · NOTCH · FLAT (a flat-top: a plateau between two edges)
- *   FREQ         10 Hz … 22 kHz         GAIN   ±18 dB         Q   0.1 … 30
+ *   SHAPE        `BELL · LS · HS · NOTCH · FLAT` (bell, low shelf, high shelf, notch, flat-top: a plateau between two
+ *                edges)
+ *   `FREQ`       frequency 10 hertz … 22 kilohertz      GAIN   ±18 decibels      Q   0.1 … 30
  *   BAND         the white key: this band on / off (its lamp lit while it is on)
  *   IN           the red key: in / out (out: straight through)
  *
@@ -19,38 +20,38 @@ import { keyName } from '../../src/modules/insert-kit';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
 import { curveSvg, type CurveBand } from '../../src/modules/eq-curve';
 
-/** Two module widths, and the centre line, mm. Why: 32 bands and their curve need room (issue #125: "a 2-wide face"). */
-const W = 2 * 55.49, C = W / 2;
+/** Two module widths, and the centre line, millimetres. Why: 32 bands and their curve need room (issue #125: "a 2-wide face"). */
+const PANEL_WIDTH = 2 * 55.49, CENTRE = PANEL_WIDTH / 2;
 /** The columns of the knob row. */
-const X = [15, 42, 71, 97];
+const KNOB_COLUMNS = [15, 42, 71, 97];
 
 /** The M462P panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
-  w: W, top: 196, bottom: 20,
+  w: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'curve', at: [C, 168], w: 104 },
-    { kind: 'html', key: 'sel', at: [C, 136], w: 104 },
-    { kind: 'knob', key: 'shape', label: 'SHAPE', values: ['bell', 'ls', 'hs', 'notch', 'flat'], at: [X[0], 108], d: 11, min: 0, max: 4, step: 1, ticks: 5,
-      fmt: (v) => ['BELL', 'LOW SHELF', 'HIGH SHELF', 'NOTCH', 'FLAT-TOP'][Math.round(v)] ?? '', scale: [[0, 'BELL'], [1, 'LS'], [2, 'HS'], [3, 'N'], [4, 'FLAT']], small: true },
-    { kind: 'text', at: [X[0], 95], s: 'SHAPE' },
-    { kind: 'knob', key: 'hz', label: 'FREQ', at: [X[1], 108], d: 18, barrel: true, min: 10, max: 22000, log: true, unit: 'Hz', ticks: 8,
+    { kind: 'html', key: 'curve', at: [CENTRE, 168], w: 104 },
+    { kind: 'html', key: 'sel', at: [CENTRE, 136], w: 104 },
+    { kind: 'knob', key: 'shape', label: 'SHAPE', values: ['bell', 'ls', 'hs', 'notch', 'flat'], at: [KNOB_COLUMNS[0], 108], d: 11, min: 0, max: 4, step: 1, ticks: 5,
+      fmt: (shapeIndex) => ['BELL', 'LOW SHELF', 'HIGH SHELF', 'NOTCH', 'FLAT-TOP'][Math.round(shapeIndex)] ?? '', scale: [[0, 'BELL'], [1, 'LS'], [2, 'HS'], [3, 'N'], [4, 'FLAT']], small: true },
+    { kind: 'text', at: [KNOB_COLUMNS[0], 95], s: 'SHAPE' },
+    { kind: 'knob', key: 'hz', label: 'FREQ', at: [KNOB_COLUMNS[1], 108], d: 18, barrel: true, min: 10, max: 22000, log: true, unit: 'Hz', ticks: 8,
       scale: [[10, '10'], [100, '100'], [1000, '1k'], [10000, '10k'], [22000, '22k']] },
-    { kind: 'text', at: [X[1], 88], s: 'FREQ Hz' },
-    { kind: 'knob', key: 'gain_db', label: 'GAIN', at: [X[2], 108], d: 14, cap: 'red', min: -18, max: 18, step: 0.5, unit: 'dB', ticks: 7,
+    { kind: 'text', at: [KNOB_COLUMNS[1], 88], s: 'FREQ Hz' },
+    { kind: 'knob', key: 'gain_db', label: 'GAIN', at: [KNOB_COLUMNS[2], 108], d: 14, cap: 'red', min: -18, max: 18, step: 0.5, unit: 'dB', ticks: 7,
       scale: [[-18, '-18'], [0, '0'], [18, '+18']] },
-    { kind: 'text', at: [X[2], 92], s: 'GAIN dB' },
-    { kind: 'knob', key: 'q', label: 'Q', at: [X[3], 108], d: 11, flute: true, min: 0.1, max: 30, log: true, step: 0.01, ticks: 5,
+    { kind: 'text', at: [KNOB_COLUMNS[2], 92], s: 'GAIN dB' },
+    { kind: 'knob', key: 'q', label: 'Q', at: [KNOB_COLUMNS[3], 108], d: 11, flute: true, min: 0.1, max: 30, log: true, step: 0.01, ticks: 5,
       scale: [[0.1, '.1'], [1, '1'], [30, '30']] },
-    { kind: 'text', at: [X[3], 95], s: 'Q' },
-    { kind: 'led', label: 'BAND on', at: [X[0], 70], colour: 'green', when: ['on'] },
-    { kind: 'wire', from: [X[0], 70], to: [X[0], 60] },
-    { kind: 'push', key: 'on', label: 'BAND (this band on / off)', at: [X[0], 60], d: 9, colour: 'white' },
-    { kind: 'text', at: [X[0], 52.5], s: 'BAND', size: 2.2 },
-    { kind: 'led', label: 'IN', at: [C, 46], colour: 'red', meter: 'lamp' },
-    { kind: 'wire', from: [C, 46], to: [C, 34] },
-    { kind: 'push', key: 'insert', label: 'IN (lit: equalising)', at: [C, 34], d: 9, colour: 'red' },
-    // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's EQ / INS)
-    keyName('PEQ', [C, 34]),
+    { kind: 'text', at: [KNOB_COLUMNS[3], 95], s: 'Q' },
+    { kind: 'led', label: 'BAND on', at: [KNOB_COLUMNS[0], 70], colour: 'green', when: ['on'] },
+    { kind: 'wire', from: [KNOB_COLUMNS[0], 70], to: [KNOB_COLUMNS[0], 60] },
+    { kind: 'push', key: 'on', label: 'BAND (this band on / off)', at: [KNOB_COLUMNS[0], 60], d: 9, colour: 'white' },
+    { kind: 'text', at: [KNOB_COLUMNS[0], 52.5], s: 'BAND', size: 2.2 },
+    { kind: 'led', label: 'IN', at: [CENTRE, 46], colour: 'red', meter: 'lamp' },
+    { kind: 'wire', from: [CENTRE, 46], to: [CENTRE, 34] },
+    { kind: 'push', key: 'insert', label: 'IN (lit: equalising)', at: [CENTRE, 34], d: 9, colour: 'red' },
+    // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the equaliser and insert keys of the M466)
+    keyName('PEQ', [CENTRE, 34]),
   ],
 };
 
@@ -64,12 +65,12 @@ const step = (id: string, by: number) =>
 export function m462p(id: string): InsertFace {
   return {
     id, label: 'PARAMETRIC EQUALIZER', groups: [], panel: PANEL, units: 2,
-    html: (s: Record<string, Setting>) => {
-      const sel = Math.round(+(s.sel ?? 1));
-      const bands = (s as unknown as { bands?: CurveBand[] }).bands ?? [];
-      const name = `${String(sel).padStart(2, '0')} ${SHAPES[String(s.shape ?? 'bell')] ?? ''}${s.on === false ? ' OFF' : ''}`;
+    html: (settings: Record<string, Setting>) => {
+      const selectedBand = Math.round(+(settings.sel ?? 1));
+      const bands = (settings as unknown as { bands?: CurveBand[] }).bands ?? [];
+      const name = `${String(selectedBand).padStart(2, '0')} ${SHAPES[String(settings.shape ?? 'bell')] ?? ''}${settings.on === false ? ' OFF' : ''}`;
       return {
-        curve: `<div class="peq-curve">${curveSvg(bands, 18, sel)}</div>`,
+        curve: `<div class="peq-curve">${curveSvg(bands, 18, selectedBand)}</div>`,
         sel: `<div class="peq-sel">${step(id, -1)}${dotName(name, 14, 'peq-dm')}${step(id, 1)}</div>`,
       };
     },
