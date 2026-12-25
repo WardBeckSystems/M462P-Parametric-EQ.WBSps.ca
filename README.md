@@ -1,4 +1,4 @@
-# M462P-Parametric-EQ.WBSps.ca
+# M462P Parametric Equalizer
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
@@ -155,20 +155,20 @@ Crate [`wbs-parametric-eq`](https://github.com/WardBeckSystems/M462P-Parametric-
 |---|---|
 | `const BANDS: usize = 32` | The bands of one module. |
 | `enum Shape` | The shape of a band. |
-| `fn word(self) -> &'static str` (`Shape`) | The short name the API and the face use. |
-| `fn from_word(w: &str) -> Option<Shape>` (`Shape`) | Reads a short name. |
+| `fn word(self) -> &'static str` (`Shape`) | The short name the API (Application Programming Interface) and the face use. |
+| `fn from_word(word: &str) -> Option<Shape>` (`Shape`) | Reads a short name. |
 | `struct Band` | One band. |
-| `fn flat_edges(hz: f64, q: f64) -> (f64, f64)` | Gives the two edges of a flat-top at `hz` with `q`: hz · 2^(∓N/2), N = 2·asinh(1/(2q)) / ln 2 octaves (a bell's width at that Q). |
-| `fn at(hz: f64) -> Band` (`Band`) | Gives the band at its default: on, a flat bell (0 dB) at `hz`, Q 1.41 (one octave). |
+| `fn flat_edges(frequency: f64, quality_factor: f64) -> (f64, f64)` | Gives the two edges of a flat-top at `frequency` with `quality_factor`: frequency · 2^(∓octaves/2), octaves = 2·asinh(1/(2·Q)) / the natural logarithm of 2 (a … |
+| `fn at(frequency: f64) -> Band` (`Band`) | Gives the band at its default: on, a flat bell (0 decibels) at `frequency`, Q 1.41 (one octave). |
 | `fn sections(&self, rate: f64, out: &mut [Coef]) -> usize` (`Band`) | Writes the band's sections at `rate` into `out`, giving how many (0 … 2). |
-| `fn analogue_db(&self, hz: f64) -> f64` (`Band`) | Gives the band's analogue prototype at `hz`, dB. |
+| `fn analogue_decibels(&self, frequency: f64) -> f64` (`Band`) | Gives the band's analogue prototype at `frequency`, decibels. |
 | `struct M462P` | The M462P insert. |
-| `fn new() -> M462P` (`M462P`) | Makes the insert IN, its 32 bands flat bells spread 20 Hz … 20 kHz (a third of an octave apart). |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M462P`) | Runs planar audio in place (nothing while out). |
-| `fn response_db(&self, hz: f64) -> f64` (`M462P`) | Gives the magnitude of the running design at `hz`, dB. |
-| `fn analogue_db(&self, hz: f64) -> f64` (`M462P`) | Gives the summed analogue prototypes at `hz`, dB. |
+| `fn new() -> M462P` (`M462P`) | Makes the insert IN, its 32 bands flat bells spread 20 hertz … 20 kilohertz (a third of an octave apart). |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M462P`) | Runs planar audio in place (nothing while out). |
+| `fn response_decibels(&self, frequency: f64) -> f64` (`M462P`) | Gives the magnitude of the running design at `frequency`, decibels. |
+| `fn analogue_decibels(&self, frequency: f64) -> f64` (`M462P`) | Gives the summed analogue prototypes at `frequency`, decibels. |
 | `fn settings(&self) -> Value` (`M462P`) | Gives the settings: IN, the selected band and its controls (what the knobs show), and every band. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M462P`) | Changes controls; nothing changes when one is wrong. |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M462P`) | Changes controls; nothing changes when one is wrong. |
 | `fn meters(&self) -> Value` (`M462P`) | Gives the meters: `lamp` (IN), `bands_on` (bands that change the sound). |
 
 Insert id: `M462P`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `bands_on`.
@@ -197,19 +197,20 @@ wbs-parametric-eq = { git = "https://github.com/WardBeckSystems/M462P-Parametric
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 
 ```rust
-//! Lifts 1 kHz by 6 dB with one band of the M462P Parametric Equalizer.
+//! Lifts 1 kilohertz by 6 decibels with one band of the M462P Parametric Equalizer.
 
 use serde_json::json;
 use wbs_parametric_eq::M462P;
 
 fn main() {
-    let mut eq = M462P::new();
-    // sel: the band to change, 1 … 32; shape: "bell", "ls", "hs", "notch" or "flat"
-    eq.set(json!({"sel": 1, "shape": "bell", "hz": 1000.0, "q": 1.4, "gain_db": 6.0}).as_object().unwrap()).unwrap();
-    let mut mono: Vec<f32> = (0..48_000).map(|n| 0.1 * (std::f32::consts::TAU * n as f32 / 48.0).sin()).collect();
-    eq.process(48_000, &mut [&mut mono]);
-    let peak = mono[24_000..].iter().fold(0.0_f32, |p, x| p.max(x.abs()));
-    println!("peak in 0.100, out {peak:.3}; the design says {:.2} dB at 1 kHz", eq.response_db(1000.0));
+    let mut equalizer = M462P::new();
+    // `sel`: the band to change, 1 … 32; shape: "bell", "ls" (low shelf), "hs" (high shelf), "notch" or "flat"
+    equalizer.set(json!({"sel": 1, "shape": "bell", "hz": 1000.0, "q": 1.4, "gain_db": 6.0}).as_object().unwrap()).unwrap();
+    let mut mono: Vec<f32> =
+        (0..48_000).map(|sample_index| 0.1 * (std::f32::consts::TAU * sample_index as f32 / 48.0).sin()).collect();
+    equalizer.process(48_000, &mut [&mut mono]);
+    let peak = mono[24_000..].iter().fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+    println!("peak in 0.100, out {peak:.3}; the design says {:.2} dB at 1 kHz", equalizer.response_decibels(1000.0));
     assert!((20.0 * (peak / 0.1).log10() - 6.0).abs() < 0.1);
 }
 ```
@@ -254,8 +255,6 @@ node tools/module-test.mjs Parametric-EQ.WBSps.ca
 ```
 <!-- /made:test -->
 
-[TEST.md](TEST.md) holds the test procedure and the link check.
-
 ## DSP
 
 [`rust/`](rust/Cargo.toml), crate `wbs-parametric-eq`: each band is the M462 family's section from
@@ -270,6 +269,43 @@ selected band's `on` `shape` `hz` `q` `gain_db`, and `bands` (all 32, as saved).
 [`web/M462P.ts`](web/M462P.ts) and [`web/peq.css`](web/peq.css); the curve is the XTM shell's `src/modules/eq-curve.ts`: drawn and
 driven by the XTM's `src/modules/insert-rack.ts` (`units: 2`); the FILTERS bucket (the XTM's `src/views/filters-view.ts`) pairs three with
 M464V Variable Filters in bucket 4. The curve is shared with the M402G Graphic Equalizer.
+
+## Install
+
+The plugin is part of the Ward-Beck Audio Tap. To install the Tap, obey its
+[Quick Start](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap#-quick-start).
+
+The Tap gets this DSP (Digital Signal Processing) crate through `wbs-inserts`, from the git address of this repository.
+To use a change in the Tap:
+
+1. Push this repository.
+2. In the Tap, run `cargo update -p wbs-parametric-eq`.
+3. Build and install the Tap (`linux/install.sh` on Linux).
+
+In the WBSps.ca workspace, `.cargo/config.toml` uses the local clone instead of the git address.
+
+The face is part of the XTM. At [xtm.wbsps.ca](https://xtm.wbsps.ca) you install nothing.
+To make a local build, run these commands in a clone of the XTM with its submodules:
+
+```sh
+npm install
+npm run build
+npm run preview
+```
+
+To publish a change:
+
+1. Commit the change in this repository.
+2. Move the submodule pointer in the XTM.
+3. The owner of the site runs `deploy.sh` in the XTM.
+
+## MIDI 2.0
+
+MIDI (Musical Instrument Digital Interface) 2.0 profile: [midi/README.md](midi/README.md) and
+[midi/profile.json](midi/profile.json). The profile is a **draft**. It is not registered with the MIDI Association.
+The module is part of the Tap plugin `racks`. Thus the profile lists the parameters of all inserts. The parameters of
+this module are `racks/m462p/…`. The profile puts `racks` in bucket CONTROL (`7D 00 00 13 01`).
+`tools/midi2_profiles.py` in the WBSps.ca workspace writes the two files. Do not edit them by hand.
 
 ## Licence
 
