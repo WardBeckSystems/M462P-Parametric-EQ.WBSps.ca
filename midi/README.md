@@ -29,3 +29,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m462p/pre_gain_db` | number |
 | `racks/m462p/q` | number |
 | `racks/m462p/sel` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.

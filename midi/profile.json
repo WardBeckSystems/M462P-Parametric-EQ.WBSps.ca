@@ -36,16 +36,12 @@
         {
           "path": "racks/m462p/gain_db",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
         {
           "path": "racks/m462p/hz",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
@@ -92,16 +88,12 @@
         {
           "path": "racks/m462p/q",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
         {
           "path": "racks/m462p/sel",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         }
