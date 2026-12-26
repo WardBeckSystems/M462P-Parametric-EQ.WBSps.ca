@@ -23,12 +23,12 @@ Face, from the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.
 node tools/module-test.mjs Parametric-EQ.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM headless on PROCESSING → FILTERS (M462P
+It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM headless on FILTERS → FILTERS (M462P
 shown), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap and open the XTM, PROCESSING → FILTERS, bucket 4.
+Start the Audio Tap and open the XTM, FILTERS → FILTERS, bucket 4.
 
 1. On an M462P pick a flow on the RECEIVER (the screw below the module); `<source>.Equalized` appears.
 2. ◄ ► to a band, GAIN up: the curve rises there; the sound follows.

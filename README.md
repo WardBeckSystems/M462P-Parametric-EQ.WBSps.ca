@@ -6,7 +6,7 @@
 | **M462P Parametric Equalizer** | 32 BANDS AND THEIR CURVE | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M462](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module) | [wbs-parametric-eq](https://github.com/WardBeckSystems/M462P-Parametric-EQ.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-The **M462P Parametric Equalizer** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4, two modules wide): the M462B's
+The **M462P Parametric Equalizer** of the Ward-Beck XTM (FILTERS → FILTERS, bucket 4, two modules wide): the M462B's
 sections made 32. An insert on any flow (1 … 64 channels) run by the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
 (2026\|59), issue [XTM.WBSps.ca#125](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/125) (was PEQ-32).
