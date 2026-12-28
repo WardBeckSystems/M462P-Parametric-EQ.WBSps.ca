@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -104,6 +105,129 @@
           "max": 32.0,
           "step": 1.0,
           "unit": ""
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M462P/input",
+          "label": "RECEIVER",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M462P/rack",
+          "label": "RACK ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m462p/on"
+          ]
+        },
+        {
+          "name": "M462P/pre",
+          "label": "PRE GAIN AND DRIVE",
+          "role": "gain",
+          "parameters": [
+            "racks/m462p/pre_gain_db",
+            "racks/m462p/pre_drive"
+          ]
+        },
+        {
+          "name": "M462P/selected",
+          "label": "SELECTED BAND KNOBS",
+          "role": "control",
+          "parameters": [
+            "racks/m462p/sel",
+            "racks/m462p/hz",
+            "racks/m462p/q",
+            "racks/m462p/gain_db"
+          ]
+        },
+        {
+          "name": "M462P/design",
+          "label": "SECTION DESIGN",
+          "role": "control",
+          "parameters": []
+        },
+        {
+          "name": "M462P/in",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m462p/insert"
+          ]
+        },
+        {
+          "name": "M462P/bands",
+          "label": "32 BAND CASCADE",
+          "role": "filter",
+          "parameters": []
+        },
+        {
+          "name": "M462P/post",
+          "label": "DRIVE OUT AND TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m462p/out_drive",
+            "racks/m462p/out_db"
+          ]
+        },
+        {
+          "name": "M462P/output",
+          "label": "FILTERED FLOW",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M462P/input",
+          "destination": "M462P/rack",
+          "control": false
+        },
+        {
+          "source": "M462P/rack",
+          "destination": "M462P/pre",
+          "control": false
+        },
+        {
+          "source": "M462P/pre",
+          "destination": "M462P/in",
+          "control": false
+        },
+        {
+          "source": "M462P/in",
+          "destination": "M462P/bands",
+          "control": false
+        },
+        {
+          "source": "M462P/bands",
+          "destination": "M462P/post",
+          "control": false
+        },
+        {
+          "source": "M462P/post",
+          "destination": "M462P/output",
+          "control": false
+        },
+        {
+          "source": "M462P/rack",
+          "destination": "M462P/output",
+          "control": false
+        },
+        {
+          "source": "M462P/in",
+          "destination": "M462P/post",
+          "control": false
+        },
+        {
+          "source": "M462P/selected",
+          "destination": "M462P/design",
+          "control": true
+        },
+        {
+          "source": "M462P/design",
+          "destination": "M462P/bands",
+          "control": true
         }
       ]
     }

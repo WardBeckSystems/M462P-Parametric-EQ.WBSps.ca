@@ -1,5 +1,37 @@
 # M462P Parametric Equalizer
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M462P Parametric Equalizer
+
+```mermaid
+flowchart LR
+    M462P__input(["RECEIVER"])
+    M462P__rack{{"RACK ON"}}
+    M462P__pre[/"PRE GAIN AND DRIVE"\]
+    M462P__selected[["SELECTED BAND KNOBS"]]
+    M462P__design[["SECTION DESIGN"]]
+    M462P__in{{"IN"}}
+    M462P__bands["32 BAND CASCADE"]
+    M462P__post[/"DRIVE OUT AND TRIM"\]
+    M462P__output(["FILTERED FLOW"])
+    M462P__input --> M462P__rack
+    M462P__rack --> M462P__pre
+    M462P__pre --> M462P__in
+    M462P__in --> M462P__bands
+    M462P__bands --> M462P__post
+    M462P__post --> M462P__output
+    M462P__rack --> M462P__output
+    M462P__in --> M462P__post
+    M462P__selected -.-> M462P__design
+    M462P__design -.-> M462P__bands
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|

@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "devices": [
+  {
+   "device": "M462P",
+   "title": "Parametric Equalizer",
+   "plugin": "racks",
+   "source": [
+    "rust/src/lib.rs"
+   ],
+   "blocks": [
+    {
+     "id": "input",
+     "label": "RECEIVER",
+     "role": "input",
+     "does": "The source flow, 1 to 64 channels, read by the Tap racks worker (apps/racks)"
+    },
+    {
+     "id": "rack",
+     "label": "RACK ON",
+     "role": "switch",
+     "does": "Audio pass-through (host: Audio Tap racks)",
+     "parameters": [
+      "racks/m462p/on"
+     ]
+    },
+    {
+     "id": "pre",
+     "label": "PRE GAIN AND DRIVE",
+     "role": "gain",
+     "does": "Host preamp: gain -20 to +40 dB, then soft clip tanh(k x)/tanh(k), k = drive/10 (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m462p/pre_gain_db",
+      "racks/m462p/pre_drive"
+     ]
+    },
+    {
+     "id": "selected",
+     "label": "SELECTED BAND KNOBS",
+     "role": "control",
+     "does": "Band 1 to 32; frequency 10 Hz to 22 kHz, Q 0.1 to 30, gain +/-18 dB",
+     "parameters": [
+      "racks/m462p/sel",
+      "racks/m462p/hz",
+      "racks/m462p/q",
+      "racks/m462p/gain_db"
+     ]
+    },
+    {
+     "id": "design",
+     "label": "SECTION DESIGN",
+     "role": "control",
+     "does": "Each band: bell, low or high shelf, notch or flat top (two high shelves); flat bands give no section"
+    },
+    {
+     "id": "in",
+     "label": "IN",
+     "role": "switch",
+     "does": "IN out: straight through",
+     "parameters": [
+      "racks/m462p/insert"
+     ]
+    },
+    {
+     "id": "bands",
+     "label": "32 BAND CASCADE",
+     "role": "filter",
+     "does": "Up to 64 magnitude-matched second order sections in series"
+    },
+    {
+     "id": "post",
+     "label": "DRIVE OUT AND TRIM",
+     "role": "gain",
+     "does": "Host output stage: soft clip (drive 0 to 100 percent), then -20 to +20 dB (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m462p/out_drive",
+      "racks/m462p/out_db"
+     ]
+    },
+    {
+     "id": "output",
+     "label": "FILTERED FLOW",
+     "role": "output",
+     "does": "The output flow of the module"
+    }
+   ],
+   "connections": [
+    [
+     "input",
+     "rack"
+    ],
+    [
+     "rack",
+     "pre"
+    ],
+    [
+     "pre",
+     "in"
+    ],
+    [
+     "in",
+     "bands"
+    ],
+    [
+     "bands",
+     "post"
+    ],
+    [
+     "post",
+     "output"
+    ],
+    [
+     "rack",
+     "output"
+    ],
+    [
+     "in",
+     "post"
+    ],
+    [
+     "selected",
+     "design",
+     "control"
+    ],
+    [
+     "design",
+     "bands",
+     "control"
+    ]
+   ]
+  }
+ ]
+}
