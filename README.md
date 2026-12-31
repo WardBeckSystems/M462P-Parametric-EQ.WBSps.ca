@@ -140,13 +140,7 @@ Hold the model number M462P for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#filters-4](https://xtm.wbsps.ca/#filters-4). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. PUSH PEQ until its lamp lights.
-5. TURN FREQ to the frequency.
-6. TURN GAIN up or down.
-7. WATCH the curve move as the tone changes.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 The knobs work on one band at a time: the band on the red screen. Start with a low shelf on band 1 and a high shelf on
