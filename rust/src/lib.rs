@@ -15,7 +15,7 @@
 //! Why: tuning a PA (Public Address) zone or a room, corrective equalisation on a feed: the M462B has four sections.
 
 use serde_json::{json, Map, Value};
-use wbs_filter_design::biquad::{Cascade, Coef};
+use wbs_filter_design::biquad::{Cascade, Coefficients};
 use wbs_filter_design::rbj::{self, Shape as CookbookShape};
 
 /// The bands of one module.
@@ -86,7 +86,7 @@ impl Band {
     }
 
     /// Writes the band's sections at `rate` into `out`, giving how many (0 … 2). Why: the design never allocates.
-    pub fn sections(&self, rate: f64, out: &mut [Coef]) -> usize {
+    pub fn sections(&self, rate: f64, out: &mut [Coefficients]) -> usize {
         if !self.on {
             return 0;
         }
@@ -128,14 +128,14 @@ impl Band {
         }
         let ratio = frequency / self.frequency;
         match self.shape {
-            Shape::Bell => rbj::analogue_db(CookbookShape::Bell, ratio, self.quality_factor, self.gain_decibels),
-            Shape::LowShelf => rbj::analogue_db(CookbookShape::LowShelf, ratio, self.quality_factor, self.gain_decibels),
-            Shape::HighShelf => rbj::analogue_db(CookbookShape::HighShelf, ratio, self.quality_factor, self.gain_decibels),
-            Shape::Notch => rbj::analogue_db(CookbookShape::Notch, ratio, self.quality_factor, 0.0),
+            Shape::Bell => rbj::analogue_decibels(CookbookShape::Bell, ratio, self.quality_factor, self.gain_decibels),
+            Shape::LowShelf => rbj::analogue_decibels(CookbookShape::LowShelf, ratio, self.quality_factor, self.gain_decibels),
+            Shape::HighShelf => rbj::analogue_decibels(CookbookShape::HighShelf, ratio, self.quality_factor, self.gain_decibels),
+            Shape::Notch => rbj::analogue_decibels(CookbookShape::Notch, ratio, self.quality_factor, 0.0),
             Shape::FlatTop => {
                 let (lower_edge, upper_edge) = flat_edges(self.frequency, self.quality_factor);
-                rbj::analogue_db(CookbookShape::HighShelf, frequency / lower_edge, SHELF_QUALITY_FACTOR, self.gain_decibels)
-                    + rbj::analogue_db(CookbookShape::HighShelf, frequency / upper_edge, SHELF_QUALITY_FACTOR, -self.gain_decibels)
+                rbj::analogue_decibels(CookbookShape::HighShelf, frequency / lower_edge, SHELF_QUALITY_FACTOR, self.gain_decibels)
+                    + rbj::analogue_decibels(CookbookShape::HighShelf, frequency / upper_edge, SHELF_QUALITY_FACTOR, -self.gain_decibels)
             }
         }
     }
@@ -182,7 +182,7 @@ pub struct M462P {
     pub selected: usize,
     rate: u32,
     cascade: Cascade,
-    scratch: [Coef; MOST_SECTIONS],
+    scratch: [Coefficients; MOST_SECTIONS],
 }
 
 impl Default for M462P {
@@ -199,7 +199,7 @@ impl M462P {
             let frequency = 20.0 * 1000f64.powf(band_index as f64 / (BANDS - 1) as f64);
             Band::at((frequency * 100.0).round() / 100.0)
         });
-        M462P { on: true, bands, selected: 1, rate: 0, cascade: Cascade::new(MOST_SECTIONS), scratch: [Coef::UNITY; MOST_SECTIONS] }
+        M462P { on: true, bands, selected: 1, rate: 0, cascade: Cascade::new(MOST_SECTIONS), scratch: [Coefficients::UNITY; MOST_SECTIONS] }
     }
 
     /// Designs every band at the known rate, into the cascade (no allocation). Why: after a change or a new rate.
@@ -231,7 +231,7 @@ impl M462P {
         if self.rate == 0 {
             return 0.0;
         }
-        wbs_filter_design::biquad::db(self.cascade.coefs(), frequency, self.rate as f64)
+        wbs_filter_design::biquad::decibels(self.cascade.sections(), frequency, self.rate as f64)
     }
 
     /// Gives the summed analogue prototypes at `frequency`, decibels. Why: the analytic response.
@@ -413,7 +413,7 @@ mod tests {
         let mut samples = vec![0.25f32; 256];
         equalizer.process(48000, &mut [&mut samples]);
         assert!(samples.iter().all(|sample| *sample == 0.25));
-        assert!(equalizer.cascade.coefs().is_empty());
+        assert!(equalizer.cascade.sections().is_empty());
     }
 
     /// `read_meters` gives the same names and values as `meters`, before any audio and after a second of it.
