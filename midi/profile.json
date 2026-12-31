@@ -30,12 +30,40 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mNp-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNp-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNp-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m462p/gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -18.0,
           "max": 18.0,
@@ -44,6 +72,7 @@
         },
         {
           "path": "racks/m462p/hz",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 22000.0,
@@ -52,14 +81,17 @@
         },
         {
           "path": "racks/m462p/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m462p/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m462p/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -68,6 +100,7 @@
         },
         {
           "path": "racks/m462p/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -76,6 +109,7 @@
         },
         {
           "path": "racks/m462p/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -84,6 +118,7 @@
         },
         {
           "path": "racks/m462p/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -92,6 +127,7 @@
         },
         {
           "path": "racks/m462p/q",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 30.0,
@@ -100,6 +136,7 @@
         },
         {
           "path": "racks/m462p/sel",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 32.0,
