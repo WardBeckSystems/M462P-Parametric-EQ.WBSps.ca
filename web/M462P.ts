@@ -64,7 +64,7 @@ const step = (id: string, by: number) =>
 /** Makes an M462P face with id `id`. Why: the FILTERS rack puts three in rack 4. */
 export function m462p(id: string): InsertFace {
   return {
-    id, label: 'PARAMETRIC EQUALIZER', groups: [], panel: PANEL, units: 2,
+    id, signalType: 'equaliser', label: 'PARAMETRIC EQUALIZER', groups: [], panel: PANEL, units: 2,
     html: (settings: Record<string, Setting>) => {
       const selectedBand = Math.round(+(settings.sel ?? 1));
       const bands = (settings as unknown as { bands?: CurveBand[] }).bands ?? [];
