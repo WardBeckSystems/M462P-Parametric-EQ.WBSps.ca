@@ -1,0 +1,143 @@
+{
+  "modules": [
+    {
+      "model": "M462P",
+      "name": "Parametric Equalizer",
+      "purpose": "The M462P changes the tone in up to 32 bands, and a curve shows the result. Use it for exact work: a room, a loudspeaker or a difficult recording.",
+      "works": "The Audio Tap runs the M462P as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. The knobs work on the band that the band screen shows. All bands that are on work together, one after the other.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Curve screen",
+          "does": "Shows the sum of all bands, low tones at the left and high tones at the right.",
+          "match": [
+            ".peq-curve"
+          ]
+        },
+        {
+          "name": "◄ and ►",
+          "does": "Select the band that the knobs work on.",
+          "match": [
+            ".peq-step"
+          ]
+        },
+        {
+          "name": "Band screen",
+          "does": "Shows the number and the shape of the selected band, for example 01 BELL.",
+          "match": [
+            ".peq-dm"
+          ]
+        },
+        {
+          "name": "SHAPE",
+          "does": "Sets the shape of the band: BELL, LS (low shelf), HS (high shelf), N (notch) or FLAT. It starts at BELL. FLAT is a band with a level top.",
+          "match": [
+            "shape"
+          ]
+        },
+        {
+          "name": "FREQ",
+          "does": "Sets the frequency of the band, from 10 Hz to 22 kHz. At the start, the bands are spread from 20 Hz to 20 kHz.",
+          "match": [
+            "hz"
+          ]
+        },
+        {
+          "name": "GAIN",
+          "does": "Sets the gain of the band, from −18 to +18 dB. It starts at 0 dB. A notch does not use it.",
+          "match": [
+            "gain_db"
+          ]
+        },
+        {
+          "name": "Q",
+          "does": "Sets the width of the band, from 0.1 to 30. It starts at 1.41. A higher value is narrower.",
+          "match": [
+            "q"
+          ]
+        },
+        {
+          "name": "BAND",
+          "does": "The white key puts the selected band on or off. It starts on, and the green lamp lights.",
+          "match": [
+            "on"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "PEQ",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "remove a ringing tone",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push PEQ until the IN lamp lights.",
+            "Step with ► to a band that has 0 dB.",
+            "Set SHAPE to BELL, Q to 10 and GAIN to +12 dB.",
+            "Turn FREQ slowly until the ringing is loudest.",
+            "Turn GAIN below 0 until the ringing is away."
+          ],
+          "result": "The curve shows a narrow dip at the frequency of the ringing."
+        },
+        {
+          "title": "lift all high tones",
+          "steps": [
+            "Step with ◄ or ► to a free band.",
+            "Set SHAPE to HS.",
+            "Turn FREQ to 8 kHz.",
+            "Turn GAIN up by 2 dB.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The curve rises at the right side, and the sound is more open."
+        },
+        {
+          "title": "compare with one band off",
+          "steps": [
+            "Step to the band.",
+            "Push BAND until its green lamp goes out.",
+            "Listen, then push BAND again."
+          ],
+          "result": "You hear what this one band does, and its settings stay."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "GAIN does nothing on a band.",
+          "cause": "SHAPE is at N, or BAND is out.",
+          "remedy": "Set SHAPE to BELL, and push BAND until the green lamp lights."
+        },
+        {
+          "sign": "The curve has a dip that you do not find.",
+          "cause": "A different band makes it.",
+          "remedy": "Step through the bands with ► and read GAIN on each."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or PEQ is out.",
+          "remedy": "Pick the .Equalized flow at the listener, and push PEQ until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}

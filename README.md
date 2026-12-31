@@ -45,6 +45,76 @@ sections made 32. An insert on any flow (1 … 64 channels) run by the
 
 It tunes a PA zone or a room, or corrects a feed, where the four bands of the M462B are not enough.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M462P Parametric Equalizer
+
+#### What it is for
+
+The M462P changes the tone in up to 32 bands, and a curve shows the result. Use it for exact work: a room, a loudspeaker or a difficult recording.
+
+#### How it works
+
+The Audio Tap runs the M462P as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. The knobs work on the band that the band screen shows. All bands that are on work together, one after the other.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Curve screen** | Shows the sum of all bands, low tones at the left and high tones at the right. |
+| 3 | **◄ and ►** | Select the band that the knobs work on. |
+| 4 | **Band screen** | Shows the number and the shape of the selected band, for example 01 BELL. |
+| 5 | **SHAPE** | Sets the shape of the band: BELL, LS (low shelf), HS (high shelf), N (notch) or FLAT. It starts at BELL. FLAT is a band with a level top. |
+| 6 | **FREQ** | Sets the frequency of the band, from 10 Hz to 22 kHz. At the start, the bands are spread from 20 Hz to 20 kHz. |
+| 7 | **GAIN** | Sets the gain of the band, from −18 to +18 dB. It starts at 0 dB. A notch does not use it. |
+| 8 | **Q** | Sets the width of the band, from 0.1 to 30. It starts at 1.41. A higher value is narrower. |
+| 9 | **BAND** | The white key puts the selected band on or off. It starts on, and the green lamp lights. |
+| 10 | **IN lamp** | The red lamp lights while the module is in. |
+| 11 | **PEQ** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to remove a ringing tone
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push PEQ until the IN lamp lights.
+3. Step with ► to a band that has 0 dB.
+4. Set SHAPE to BELL, Q to 10 and GAIN to +12 dB.
+5. Turn FREQ slowly until the ringing is loudest.
+6. Turn GAIN below 0 until the ringing is away.
+
+**Result:** The curve shows a narrow dip at the frequency of the ringing.
+
+#### How to lift all high tones
+
+1. Step with ◄ or ► to a free band.
+2. Set SHAPE to HS.
+3. Turn FREQ to 8 kHz.
+4. Turn GAIN up by 2 dB.
+5. At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN.
+
+**Result:** The curve rises at the right side, and the sound is more open.
+
+#### How to compare with one band off
+
+1. Step to the band.
+2. Push BAND until its green lamp goes out.
+3. Listen, then push BAND again.
+
+**Result:** You hear what this one band does, and its settings stay.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| GAIN does nothing on a band. | SHAPE is at N, or BAND is out. | Set SHAPE to BELL, and push BAND until the green lamp lights. |
+| The curve has a dip that you do not find. | A different band makes it. | Step through the bands with ► and read GAIN on each. |
+| The controls move, but the sound does not change. | You listen to the source flow, or PEQ is out. | Pick the .Equalized flow at the listener, and push PEQ until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
